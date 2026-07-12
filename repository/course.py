@@ -14,15 +14,26 @@ def get_courses():
     
 def get_course(course_id):
     with get_connection() as connection:
-        return connection.execute('SELECT * FROM courses',(course_id,)).fetchone()
+        return connection.execute('SELECT * FROM courses WHERE course_id=?',(course_id,)).fetchone()
     
 
-def put_course(course_id, name, course_id_num, duration, department, no_of_instructors):
+def put_course(course_id, course_data):
     with get_connection() as connection:
         connection.execute('''UPDATE courses 
-                           SET name = ?, course_id = ?, duration = ?, department = ?, no_of_instructors = ? 
-                           WHERE id = ?''', 
-                           (name, course_id_num, duration, department, no_of_instructors, course_id))
+                           SET name = ?, 
+                           course_id = ?, 
+                           duration = ?, 
+                           department = ?, 
+                           no_of_instructors = ? 
+                           WHERE course_id = ?''', 
+                           ( course_data.name, 
+                             course_data.course_id, 
+                             course_data.duration, 
+                             course_data.department, 
+                             course_data.no_of_instructors, 
+                             course_id
+                             )
+                           )
 
 
 def delete_course(course_id):

@@ -9,5 +9,5 @@ def create_table():
                            school TEXT NOT NULL,
                            email TEXT NOT NULL,
                            language TEXT NOT NULL,
-                           teacher_id INTERGER NOT NULL )'''
+                           teacher_id INTEGER NOT NULL )'''
                            )

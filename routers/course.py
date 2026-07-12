@@ -12,40 +12,39 @@ router=APIRouter(prefix="/courses", tags=["courses"])
 
 
 @router.get("")
-def list_couse():
-    courses=get_courses([{
-        "name":"Computer science",
-        "course_id": 109,
-        "duration":4,
-        "department":"Engineering",
-        "no_of_instructors":21
-    }])
+def list_course():
+    courses=get_courses(id)
     return courses
 
 
 
-@router.post("/{id}")   
+@router.post("")   
 def register_course(course:Course):
-    add_course(course.name, course.course_id, course.duration, course.department, course.no_of_instructors)
-    get_course()
-    return course
+    new_course= add_course(
+        course.name, 
+        course.course_id, 
+        course.duration, 
+        course.department, 
+        course.no_of_instructors
+        )    
+    return new_course
 
 
 
 
 @router.get("/{id}")
-def course_detail(id:int):
+def get_course_detail(id:int):
     course=get_course(id)
     return course
 
 
 @router.put("/{id}")
-def course_detail(id:int):
-    course=put_course(id)
-    return course
+def update_course_detail(id:int, course: Course):
+    updated_course=put_course(id, course)
+    return updated_course
 
 
 @router.delete("/{id}")
-def course_detail(id:int):
-    course=delete_course(id)
-    return course
+def remove_course(id:int):
+    result=delete_course(id)
+    return result

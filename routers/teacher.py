@@ -12,13 +12,7 @@ router=APIRouter(prefix="/teachers", tags=["teachers"])
 
 @router.get("")
 def list_teacher():
-    teachers=get_teachers([{
-        "name":"Mugo",
-        "school": "AkiraChix",
-        "email":"muthoni@gmail",
-        "language":"Python",
-        "teacher_id":7828
-    }])
+    teachers=get_teachers()
     return teachers
 
 
@@ -29,26 +23,31 @@ def list_teacher():
 
 @router.post("")   
 def register_teacher(teacher:Teacher):
-    add_teacher(teacher.name, teacher.school, teacher.email, teacher.language, teacher.teacher_id)
-    get_teachers()
-    return teacher
+    new_teacher=add_teacher(
+        teacher.name, 
+        teacher.school, 
+        teacher.email, 
+        teacher.language, 
+        teacher.teacher_id
+        )   
+    return new_teacher
 
 
 
 
 @router.get("/{id}")
-def teacher_detail(id:int):
-    teacher=get_teacher()
+def get_teacher_detail(id:int):
+    teacher=get_teacher(id)
     return teacher
 
 
 @router.put("/{id}")
-def teacher_detail(id:int):
-    teacher=put_teacher(id)
-    return teacher
+def update_teacher_detail(id:int, teacher: Teacher):
+    updated_teacher=put_teacher(id,teacher)
+    return updated_teacher
 
 
 @router.delete("/{id}")
-def teacher_detail(id:int):
-    teacher=delete_teacher(id)
-    return teacher
+def remove_teacher_detail(id:int):
+    result=delete_teacher(id)
+    return result

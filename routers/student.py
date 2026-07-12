@@ -12,15 +12,9 @@ from repository.student import(
 
 router=APIRouter(prefix="/students", tags=["students"]) 
 
-
+@router.get("")
 def list_student():
-    students=get_students([{
-        "name":"Muthoni",
-        "age": 12,
-        "email":"muthoni@gmail",
-        "country":"Kenya",
-        "id_number":273647
-    }])
+    students=get_students()
     return students
 
 
@@ -29,26 +23,31 @@ def list_student():
 
 @router.post("")   
 def register_student(student:Student):
-    add_student(student.name, student.age, student.email, student.country, student.id_number)
-    get_students()
-    return student
+    new_student=add_student(
+        student.name, 
+        student.age, 
+        student.email, 
+        student.country, 
+        student.id_number
+        )    
+    return new_student
 
 
 
 
 @router.get("/{id}")
-def student_detail(id:int):
+def get_student_detail(id:int):
     student=get_student(id)
     return student
 
 
 @router.put("/{id}")
-def student_detail(id:int):
-    student=put_student(id)
-    return student
+def update_student_detail(id:int, student: Student):
+    updated_student=put_student(id, student)
+    return updated_student
 
 
 @router.delete("/{id}")
-def student_detail(id:int):
-    student=delete_student(id)
-    return student
+def remove_student_detail(id:int):
+    result=delete_student(id)
+    return result

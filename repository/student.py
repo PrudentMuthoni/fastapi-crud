@@ -13,15 +13,22 @@ def get_students():
     
 def get_student(student_id):
     with get_connection() as connection:
-        return connection.execute('SELECT * FROM students WHERE id = ?', (student_id,)).fetchone()
+        return connection.execute('SELECT * FROM students WHERE id_number = ?', (student_id,)).fetchone()
     
 
-def put_student(student_id, name, age, email, country, id_number):
+def put_student(student_id, student_data):
     with get_connection() as connection:
        connection.execute('''UPDATE students 
                            SET name = ?, age = ?, email = ?, country = ?, id_number = ? 
-                           WHERE id = ?''', 
-                           (name, age, email, country, id_number, student_id))
+                           WHERE id_number = ?''', 
+                           (student_data.name, 
+                            student_data.age, 
+                            student_data.email, 
+                            student_data.country, 
+                            student_data.id_number, 
+                            student_id
+                            )
+                           )
     
     
 

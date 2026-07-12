@@ -14,17 +14,24 @@ def get_teachers():
     
 def get_teacher(teacher_id):
     with get_connection() as connection:
-        return connection.execute('SELECT * FROM teachers WHERE id = ?', (teacher_id,)).fetchone()
+        return connection.execute('SELECT * FROM teachers WHERE teacher_id = ?', (teacher_id,)).fetchone()
     
 
-def put_teacher(teacher_id,name, school, email, language, teacher_id_num):
+def put_teacher(teacher_id,teacher_data):
     with get_connection() as connection:
-        return connection.execute('''UPDATE teachers  SET name = ?, school = ?, email = ?, language = ?, teacher_id = ? 
-                           WHERE id = ?''', 
-                           (name, school, email, language, teacher_id_num, teacher_id))
+        connection.execute('''UPDATE teachers  SET name = ?, school = ?, email = ?, language = ?, teacher_id = ? 
+                           WHERE teacher_id = ?''', 
+                           (teacher_data.name, 
+                            teacher_data.school, 
+                            teacher_data.email, 
+                            teacher_data.language, 
+                            teacher_data.teacher_id, 
+                            teacher_id
+                            )
+                           )
     
 
 
 def delete_teacher(teacher_id):
     with get_connection() as connection:
-        return connection.execute('DELETE FROM teachers WHERE id = ?', (teacher_id,))
+         connection.execute('DELETE FROM teachers WHERE teacher_id= ?', (teacher_id,))

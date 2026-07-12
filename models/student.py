@@ -5,8 +5,8 @@ def create_table():
         connection.execute('''CREATE TABLE IF NOT EXISTS students(
                            id INTEGER PRIMARY KEY AUTOINCREMENT,
                            name TEXT NOT NULL,
-                          age INTERGER NOT NULL,
+                          age INTEGER NOT NULL,
                            email TEXT NOT NULL,
                            country TEXT NOT NULL,
-                           id_number INTERGER NOT NULL )'''
+                           id_number INTEGER NOT NULL )'''
                            )
